@@ -29,7 +29,7 @@ const capabilities = [
     <header class="nav shell">
       <a class="brand" href="/" aria-label="United Dream Limited home"><span>UD</span> United Dream Limited</a>
       <nav aria-label="Primary navigation">
-        <a href="#company">Company</a><a href="#portfolio">Portfolio</a><a href="#approach">Approach</a><a href="#contact">Contact</a>
+        <a href="#company">Company</a><a href="#portfolio">Portfolio</a><a href="#approach">Approach</a><a href="/facilitator/">Capture</a><a href="#contact">Contact</a>
       </nav>
     </header>
 
@@ -55,7 +55,7 @@ const capabilities = [
       </section>
 
       <section class="approach" id="approach">
-        <div class="shell"><p class="section-label">03 / Operating approach</p><h2>From signal to outcome.</h2><div class="capability-grid">{capabilities.map(([title, text], i) => <article><span>{String(i + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div>
+        <div class="shell"><p class="section-label">03 / Operating approach</p><h2>From signal to outcome.</h2><p class="approach-note">Partners pursuing federal research awards: <a href="/facilitator/">how we facilitate capture</a>.</p><div class="capability-grid">{capabilities.map(([title, text], i) => <article><span>{String(i + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div>
       </section>
 
       <section class="principles shell">

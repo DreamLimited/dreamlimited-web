@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+
+// Facilitator posture: what United Dream Limited brings to a pursuit, written
+// for partners. Source of record: DreamLimited/dream-sequence
+// docs/facilitator-posture.md (Refs DreamLimited/dream-sequence#2). Keep the
+// two in step; claims here stay limited to the method, never to outcomes.
+
+const brings = [
+  ['Qualify', 'We read the topic and the solicitation from the primary documents, match them against what the partners can prove, and recommend bid or no bid with the reasons written down.'],
+  ['Plan', 'Win themes tied to the customer\'s outcome, discriminators only where evidence exists, and a teaming plan whose work split meets the program\'s own rules.'],
+  ['Comply', 'Every requirement is mapped to a section, an owner and its evidence before drafting starts. An unmapped mandatory requirement stops the pursuit, not the reviewer.'],
+  ['Review', 'Independent color teams in order: Pink for compliance and outline, Red as the evaluator, Gold for the submit, revise or withdraw decision, White Glove for format and assembly.'],
+];
+
+const keeps = [
+  ['The decision', 'Whether to bid, at every gate. We prepare the decision; the partner makes it.'],
+  ['The signature', 'Registrations, certifications, signatures and the submission itself belong to the proposing partner.'],
+  ['The award', 'The contract, its money and its intellectual property, under the partners\' own allocation-of-rights agreement.'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="How United Dream Limited facilitates capture for small business and research institution partners: qualification, capture planning, compliance and independent color-team review. Partners own the bid." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Capture facilitation — United Dream Limited</title>
+  </head>
+  <body>
+    <header class="nav shell">
+      <a class="brand" href="/" aria-label="United Dream Limited home"><span>UD</span> United Dream Limited</a>
+      <nav aria-label="Primary navigation">
+        <a href="/#company">Company</a><a href="/#portfolio">Portfolio</a><a href="/facilitator/" aria-current="page">Capture</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero shell">
+        <p class="eyebrow">For partners · Capture facilitation</p>
+        <h1>We run the capture. <em>You own the bid.</em></h1>
+        <p class="lede">United Dream Limited facilitates federal research pursuits for its partners, such as a small business proposing with a research institution under STTR. We bring the method and do the capture work. We are never a party to the proposal.</p>
+      </section>
+
+      <section class="manifesto shell" id="posture">
+        <p class="section-label">01 / Our place in a pursuit</p>
+        <div>
+          <h2>A facilitator, not a bidder.</h2>
+          <p>United Dream Limited does not register for federal work, does not sign or certify, does not submit and does not hold the award. The small business is the proposer; the research institution is its partner. We work for both of them inside the pursuit, and every decision that binds either one stays with that partner.</p>
+        </div>
+      </section>
+
+      <section class="approach" id="brings">
+        <div class="shell">
+          <p class="section-label">02 / What we bring</p>
+          <h2>The Dream Sequence method.</h2>
+          <div class="capability-grid">
+            {brings.map(([title, text], i) => <article><span>{String(i + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+        </div>
+      </section>
+
+      <section class="principles shell" id="how">
+        <p class="section-label">03 / How we work</p>
+        <div class="principle-list">
+          <div><strong>Evidence first</strong><p>Every fact in a pursuit names its source. What we cannot source is listed as a gap for the partner to close, never filled in.</p></div>
+          <div><strong>Program rules up front</strong><p>For STTR, the work split between the small business and the research institution, the allocation-of-rights agreement and the disclosures are planned at the start, not discovered at the end.</p></div>
+          <div><strong>Priority, not pressure</strong><p>Work is ordered by priority. The only dates in a plan are the solicitation's own.</p></div>
+          <div><strong>A record that lasts</strong><p>Each pursuit is a versioned capture pack, so the next one starts from what the last one learned.</p></div>
+        </div>
+      </section>
+
+      <section class="principles shell" id="keeps">
+        <p class="section-label">04 / What partners keep</p>
+        <div class="principle-list">
+          {keeps.map(([title, text]) => <div><strong>{title}</strong><p>{text}</p></div>)}
+        </div>
+      </section>
+
+      <section class="contact shell" id="contact"><p class="eyebrow">Partner with United Dream Limited</p><h2>Bring us the<br/>next pursuit.</h2><a class="button light" href="mailto:hello@dreamlimited.org">hello@dreamlimited.org</a></section>
+    </main>
+
+    <footer class="shell"><span>© {new Date().getFullYear()} United Dream Limited</span><span><a href="/">dreamlimited.org</a></span></footer>
+  </body>
+</html>
