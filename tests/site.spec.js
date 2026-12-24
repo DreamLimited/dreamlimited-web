@@ -24,8 +24,10 @@ for (const path of pages) {
   test(`${path} loads its fonts from this site without policy violations`, async ({ page, baseURL }) => {
     const errors = [];
     const foreign = [];
-    page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
-    page.on('request', (request) => !request.url().startsWith(baseURL) && foreign.push(request.url()));
+    // Cloudflare injects this beacon at the edge and the policy blocks it; it is not part of the build.
+    const edge = 'static.cloudflareinsights.com';
+    page.on('console', (message) => message.type() === 'error' && !message.text().includes(edge) && errors.push(message.text()));
+    page.on('request', (request) => !request.url().startsWith(baseURL) && !request.url().includes(edge) && foreign.push(request.url()));
     await page.goto(path);
     const loaded = await page.evaluate(async () => {
       await document.fonts.ready;
