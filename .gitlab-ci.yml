@@ -50,3 +50,17 @@ build:
       when: always
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       when: always
+
+# --- Look at the built site in a real browser: headings fit, own fonts load, no CSP violations ---
+# The image tag and @playwright/test are one version (renovate.json keeps them together).
+site-test:
+  stage: build
+  image: ${IMAGE_REGISTRY}/mcr-proxy/playwright:v1.66.0-noble
+  script:
+    - npm ci --no-audit --no-fund
+    - npm test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: always
