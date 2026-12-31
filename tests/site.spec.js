@@ -39,3 +39,27 @@ for (const path of pages) {
     expect(loaded).toContain('DM Mono');
   });
 }
+
+for (const width of widths) {
+  test(`the hero graphic neither covers nor takes taps from the actions at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const covered = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('.hero .actions a')].flatMap((link) => {
+          link.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const { left, right, top, bottom } = link.getBoundingClientRect();
+          const corners = [[left + 1, top + 1], [right - 1, top + 1], [left + 1, bottom - 1], [right - 1, bottom - 1]];
+          return corners
+            .filter(([x, y]) => document.elementFromPoint(x, y)?.closest('.signal'))
+            .map(([x, y]) => `${link.textContent} is under the graphic at ${x},${y}`);
+        }),
+      );
+    expect(await covered()).toEqual([]);
+    await expect(page.locator('.signal')).toHaveCSS('pointer-events', 'none');
+    // With taps switched on for the graphic, elementFromPoint tells what is painted on top.
+    await page.locator('.signal').evaluate((graphic) => graphic.style.setProperty('pointer-events', 'auto', 'important'));
+    expect(await covered()).toEqual([]);
+  });
+}
