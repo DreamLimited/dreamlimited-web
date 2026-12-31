@@ -59,7 +59,7 @@ for (const width of widths) {
     expect(await covered()).toEqual([]);
     await expect(page.locator('.signal')).toHaveCSS('pointer-events', 'none');
     // With taps switched on for the graphic, elementFromPoint tells what is painted on top.
-    await page.addStyleTag({ content: '.signal{pointer-events:auto!important}' });
+    await page.locator('.signal').evaluate((graphic) => graphic.style.setProperty('pointer-events', 'auto', 'important'));
     expect(await covered()).toEqual([]);
   });
 }
